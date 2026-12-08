@@ -147,7 +147,7 @@ class Score:
         def __init__(self, screen:pg.surface):
             self.score : int = 0
             self.fonto : pg.font.Font = pg.font.Font(None,50)
-            self.img : pg.Surface= self.fonto.render("Score:",0,(0,0,255))
+            self.img : pg.Surface = self.fonto.render("Score:",0,(0,0,255))
             self.rct : pg.Rect = self.img.get_rect()
             self.rct.center = (100, HEIGHT-50)
 
@@ -187,11 +187,12 @@ def main():
                 time.sleep(5)
                 return
                 
-        if bomb is not None:
+        for i, bomb in enumerate(bombs):
             if beam is not None:
                 if beam.rct.colliderect(bomb.rct):
                     beam = None
-                    bomb = None
+                    bombs[i] = None
+                    score.score += 1
                     pg.display.update()
 
         bombs = [bomb for bomb in bombs if bomb is not None]
@@ -202,8 +203,8 @@ def main():
             beam.update(screen)   
         for bomb in bombs :
             bomb.update(screen)
-        pg.display.update()
         score.update(screen)
+        pg.display.update()
         tmr += 1
         clock.tick(50)
 

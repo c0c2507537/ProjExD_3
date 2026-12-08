@@ -142,22 +142,17 @@ class Bomb:
 class Score:
         """
         スコアを表示するクラス
-        引数:
-
         """
-        def __init__(self, num:int, str:str) -> None:
-            """
-            スコアを表示
-            """
-            self.fonto = pg.font.Font(None, 50)
-            self.img = self.render("score",0,"0, 0, 255")
-            self.rct = self.img.get_rect()
-            self.rct.center = (100, (0-HEIGHT//2) + 50 )
-            self.rct = self.getrct(self.img,self.rct)
+        def __init__(self, screen:pg.surface):
+            self.score : int = 0
+            self.fonto : pg.font.Font = pg.font.Font(None,50)
+            self.img : pg.Surface= self.fonto.render("Score:",0,(0,0,255))
+            self.rct : pg.Rect = self.img.get_rect()
+            self.rct.center = (100, HEIGHT-50)
 
-        def update(screen):
-            screen.img = screen.render("score:",0,"0, 0, 255")
-            screen.blit(screen.ing)
+        def update(self, screen: pg.surface):
+            self.img = self.fonto.render(f"Score:{self.score}",0,(0, 0, 255))
+            screen.blit(self.img, self.rct)
         
 
 def main():
@@ -167,7 +162,7 @@ def main():
     bird = Bird((300, 200))
     bomb = Bomb((255, 0, 0), 10)
     beam = None  # ゲーム初期化時にはビームは存在しない
-    score = Score(0)
+    score =  Score(screen)
     clock = pg.time.Clock()
     tmr = 0
     while True:

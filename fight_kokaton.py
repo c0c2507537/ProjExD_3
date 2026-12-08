@@ -140,7 +140,6 @@ class Bomb:
         self.rct.move_ip(self.vx, self.vy)
         screen.blit(self.img, self.rct)
 
-
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
@@ -179,7 +178,7 @@ def main():
                     pg.display.update()
 
         bombs = [bomb for bomb in bombs if bomb is not None]
-
+    
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
         if beam is not None:

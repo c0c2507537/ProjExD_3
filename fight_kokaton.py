@@ -171,7 +171,7 @@ def main():
             
         if bomb is not None:
             if beam is not None:
-                if beam.rct.collidedict(bomb.rct):
+                if beam.rct.collidedict(bird.rct):
                     beam = None
                     bomb = None
                     pg.display.update()

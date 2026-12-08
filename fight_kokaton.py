@@ -140,6 +140,21 @@ class Bomb:
         self.rct.move_ip(self.vx, self.vy)
         screen.blit(self.img, self.rct)
 
+class Score:
+        """
+        スコアを表示するクラス
+        """
+        def __init__(self, screen:pg.surface):
+            self.score : int = 0
+            self.fonto : pg.font.Font = pg.font.Font(None,50)
+            self.img : pg.Surface= self.fonto.render("Score:",0,(0,0,255))
+            self.rct : pg.Rect = self.img.get_rect()
+            self.rct.center = (100, HEIGHT-50)
+
+        def update(self, screen: pg.surface):
+            self.img = self.fonto.render(f"Score:{self.score}",0,(0, 0, 255))
+            screen.blit(self.img, self.rct)
+        
 
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
@@ -149,6 +164,7 @@ def main():
     # bomb = Bomb((255, 0, 0), 10)
     bombs = [Bomb((255, 0, 0), 10) for _ in range(NUM_OF_BOMBS)]
     beam = None  # ゲーム初期化時にはビームは存在しない
+    score =  Score(screen)
     clock = pg.time.Clock()
     tmr = 0
     while True:
@@ -170,12 +186,12 @@ def main():
                 pg.display.update()
                 time.sleep(5)
                 return
-            
-        for i, bomb in enumerate(bombs):
+                
+        if bomb is not None:
             if beam is not None:
                 if beam.rct.colliderect(bomb.rct):
                     beam = None
-                    bomb[i] = None
+                    bomb = None
                     pg.display.update()
 
         bombs = [bomb for bomb in bombs if bomb is not None]
@@ -187,6 +203,7 @@ def main():
         for bomb in bombs :
             bomb.update(screen)
         pg.display.update()
+        score.update(screen)
         tmr += 1
         clock.tick(50)
 
